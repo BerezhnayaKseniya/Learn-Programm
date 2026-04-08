@@ -1,0 +1,9 @@
+{
+  "name": "lernprogramm-pwa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lernprogramm PWA with local quizzes, REST questions and Node.js leaderboard backend.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

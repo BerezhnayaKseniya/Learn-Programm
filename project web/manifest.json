@@ -1,0 +1,25 @@
+{
+  "name": "Lernprogramm PWA",
+  "short_name": "Lernprogramm",
+  "description": "Interaktive Lern-App fuer Web, Mathematik, Musiknoten und externe Quizfragen.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#1f6feb",
+  "lang": "de",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='48' fill='%231f6feb'/%3E%3Cpath d='M56 48h80v18H74v34h50v18H74v58H56V48z' fill='white'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='128' fill='%231f6feb'/%3E%3Cpath d='M150 128h212v48H198v90h132v48H198v154h-48V128z' fill='white'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

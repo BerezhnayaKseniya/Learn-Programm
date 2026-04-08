@@ -1,0 +1,122 @@
+{
+  "de": {
+    "web": [
+      {
+        "name": "Eli",
+        "categoryTitle": "Web",
+        "accuracy": 40,
+        "correct": 4,
+        "wrong": 6,
+        "timestamp": "2026-04-08T04:18:27.740Z"
+      },
+      {
+        "name": "Tom",
+        "categoryTitle": "Web",
+        "accuracy": 40,
+        "correct": 4,
+        "wrong": 6,
+        "timestamp": "2026-04-07T07:37:23.625Z"
+      },
+      {
+        "name": "Xeniya",
+        "categoryTitle": "Web",
+        "accuracy": 20,
+        "correct": 2,
+        "wrong": 8,
+        "timestamp": "2026-04-07T07:36:29.676Z"
+      }
+    ],
+    "geography": [
+      {
+        "name": "Tom",
+        "categoryTitle": "Geografie",
+        "accuracy": 40,
+        "correct": 4,
+        "wrong": 6,
+        "timestamp": "2026-04-07T07:37:03.359Z"
+      }
+    ],
+    "chords": [
+      {
+        "name": "Tom",
+        "categoryTitle": "Akkorde",
+        "accuracy": 10,
+        "correct": 1,
+        "wrong": 9,
+        "timestamp": "2026-04-07T08:11:17.998Z"
+      }
+    ]
+  },
+  "en": {
+    "web": [
+      {
+        "name": "Tom",
+        "categoryTitle": "Web",
+        "accuracy": 20,
+        "correct": 2,
+        "wrong": 8,
+        "timestamp": "2026-04-07T07:44:49.891Z"
+      }
+    ]
+  },
+  "ru": {
+    "mathe": [
+      {
+        "name": "Eli",
+        "categoryTitle": "Математика",
+        "accuracy": 40,
+        "correct": 4,
+        "wrong": 6,
+        "timestamp": "2026-04-08T04:19:36.755Z"
+      }
+    ],
+    "geography": [
+      {
+        "name": "Luca",
+        "categoryTitle": "География",
+        "accuracy": 20,
+        "correct": 2,
+        "wrong": 8,
+        "timestamp": "2026-04-08T04:36:51.024Z"
+      },
+      {
+        "name": "Luca",
+        "categoryTitle": "География",
+        "accuracy": 10,
+        "correct": 1,
+        "wrong": 9,
+        "timestamp": "2026-04-08T04:36:37.119Z"
+      }
+    ],
+    "web": [
+      {
+        "name": "123",
+        "categoryTitle": "Веб",
+        "accuracy": 70,
+        "correct": 7,
+        "wrong": 3,
+        "timestamp": "2026-04-08T05:10:53.571Z"
+      }
+    ],
+    "server": [
+      {
+        "name": "123",
+        "categoryTitle": "Серверный квиз",
+        "accuracy": 30,
+        "correct": 3,
+        "wrong": 7,
+        "timestamp": "2026-04-08T05:11:44.920Z"
+      }
+    ],
+    "chords": [
+      {
+        "name": "test",
+        "categoryTitle": "Аккорды",
+        "accuracy": 30,
+        "correct": 3,
+        "wrong": 7,
+        "timestamp": "2026-04-08T05:27:36.780Z"
+      }
+    ]
+  }
+}

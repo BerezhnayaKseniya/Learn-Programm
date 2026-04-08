@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="description" content="Lernprogramm als Progressive Web App mit Kategorien, Quiz und Statistik.">
+  <title>Lernprogramm PWA</title>
+  <link rel="manifest" href="manifest.json?v=20260408c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cpath d='M19 18h26v6H25v11h17v6H25v13h-6V18z' fill='white'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="style.css?v=20260408c">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-decor" aria-hidden="true">
+        <span class="decor-orb decor-orb-a"></span>
+        <span class="decor-orb decor-orb-b"></span>
+        <span class="decor-line decor-line-a"></span>
+        <span class="decor-line decor-line-b"></span>
+      </div>
+      <div class="topbar-center">
+        <p class="eyebrow" data-i18n="appType">Progressive Web App</p>
+        <h1 data-i18n="appTitle">Lernprogramm</h1>
+        <p class="subtitle" data-i18n="subtitle">Kategorie wählen, Quiz lösen und Fortschritt verfolgen.</p>
+      </div>
+      <div class="topbar-controls">
+        <label class="control control-switch" for="serverModeToggle">
+          <span data-i18n="serverModeLabel">Online mode</span>
+          <div class="switch-inline">
+            <input id="serverModeToggle" type="checkbox" checked>
+            <span id="serverModeBadge" class="status-chip">Online</span>
+          </div>
+        </label>
+
+        <label class="control">
+          <span data-i18n="languageLabel">Language</span>
+          <select id="languageSelect" aria-label="Language">
+            <option value="de">DE</option>
+            <option value="en">EN</option>
+            <option value="ru">RU</option>
+          </select>
+        </label>
+
+        <label class="control">
+          <span data-i18n="themeLabel">Theme</span>
+          <select id="themeSelect" aria-label="Theme">
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <div class="app-layout">
+      <nav class="side-nav">
+        <div class="nav-links">
+          <button id="navHomeButton" class="nav-link active" type="button" data-view="home" data-i18n="navHome">Home</button>
+          <button id="navStatsButton" class="nav-link" type="button" data-view="stats" data-i18n="navStats">Statistics</button>
+          <button id="navContactsButton" class="nav-link" type="button" data-view="contacts" data-i18n="navContacts">Contacts</button>
+        </div>
+
+        <button id="installButton" class="ghost-button install-nav-button" type="button" hidden data-i18n="installButton">Install</button>
+      </nav>
+
+      <main class="main-content">
+        <section id="categoryScreen" class="screen active" aria-labelledby="category-title">
+        <div class="section-head">
+          <div>
+            <p class="section-label" data-i18n="chooseCategoryLabel">Kategorien</p>
+            <h2 id="category-title" data-i18n="chooseCategoryTitle">Wähle ein Quiz</h2>
+          </div>
+          <p id="themeStatus" class="status-chip">System</p>
+        </div>
+        <p id="serverStatus" class="meta-text" aria-live="polite"></p>
+
+        <div id="categoryGrid" class="category-grid"></div>
+        </section>
+
+        <section id="quizScreen" class="screen" aria-labelledby="quiz-title" hidden>
+        <div class="quiz-topbar">
+          <button id="backToCategoriesButton" class="ghost-button" type="button" data-i18n="backToCategories">Zurück</button>
+          <div class="quiz-meta">
+            <span id="activeCategoryPill" class="status-chip">Mathematics</span>
+            <span id="questionCounter" class="status-chip">1 / 4</span>
+          </div>
+        </div>
+
+        <div class="progress-panel">
+          <div class="score-strip">
+            <div class="score-box">
+              <span data-i18n="correctShort">Correct</span>
+              <strong id="correctCount">0</strong>
+            </div>
+            <div class="score-box">
+              <span data-i18n="wrongShort">Wrong</span>
+              <strong id="wrongCount">0</strong>
+            </div>
+          </div>
+
+          <div class="progress-wrapper">
+            <div class="progress-meta">
+              <span data-i18n="progressLabel">Progress</span>
+              <span id="progressText">0%</span>
+            </div>
+            <div class="progressbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div id="progressFill" class="progressbar-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <article class="question-card">
+          <div class="question-content">
+            <p class="section-label" data-i18n="questionLabel">Question</p>
+            <h2 id="quiz-title"></h2>
+            <div id="formulaContainer" class="render-surface" aria-label="Formula"></div>
+            <div id="notesContainer" class="render-surface" aria-label="Music notation"></div>
+          </div>
+
+          <div id="answersContainer" class="answers-grid" aria-label="Answers"></div>
+        </article>
+        </section>
+
+        <section id="resultScreen" class="screen" hidden aria-labelledby="result-title">
+        <div class="section-head">
+          <div>
+            <p class="section-label" data-i18n="resultLabel">Result</p>
+            <h2 id="result-title" data-i18n="resultTitle">Quiz complete</h2>
+          </div>
+          <p id="resultCategoryPill" class="status-chip">Mathematics</p>
+        </div>
+
+        <div class="result-grid">
+          <article class="summary-card">
+            <p data-i18n="correctAnswers">Correct answers</p>
+            <strong id="resultCorrect">0</strong>
+          </article>
+          <article class="summary-card">
+            <p data-i18n="wrongAnswers">Wrong answers</p>
+            <strong id="resultWrong">0</strong>
+          </article>
+          <article class="summary-card">
+            <p data-i18n="accuracyLabel">Accuracy</p>
+            <strong id="resultAccuracy">0%</strong>
+          </article>
+          <article class="summary-card">
+            <p data-i18n="bestScoreLabel">Best score</p>
+            <strong id="resultBest">0%</strong>
+          </article>
+        </div>
+
+        <article class="ranking-card">
+          <div class="section-head">
+            <h3 data-i18n="rankingTitle">Category ranking</h3>
+            <span id="resultRounds" class="status-chip">0</span>
+          </div>
+          <div id="resultSavePanel" class="save-score-panel">
+            <label class="control grow">
+              <span data-i18n="playerNameLabel">Your name</span>
+              <input id="playerNameInput" class="text-input" type="text" maxlength="32" autocomplete="nickname">
+            </label>
+            <button id="saveResultButton" class="primary-button" type="button" data-i18n="saveResultButton">Save result</button>
+          </div>
+          <p id="saveStatus" class="meta-text"></p>
+          <ol id="rankingList" class="ranking-list"></ol>
+          <h4 class="subsection-title" data-i18n="playersTitle">Players</h4>
+          <ol id="playerLeaderboardList" class="ranking-list"></ol>
+        </article>
+
+        <div class="result-actions">
+          <button id="retryQuizButton" class="primary-button" type="button" data-i18n="retryButton">Retry</button>
+          <button id="chooseAnotherButton" class="ghost-button" type="button" data-i18n="chooseAnotherButton">Choose another category</button>
+        </div>
+        </section>
+
+        <section id="statsScreen" class="screen" hidden aria-labelledby="stats-title">
+          <div class="section-head">
+            <div>
+              <p class="section-label" data-i18n="navStats">Statistics</p>
+              <h2 id="stats-title" data-i18n="statsTitle">Player Progress</h2>
+            </div>
+            <p id="statsPlayerName" class="status-chip" data-i18n="allPlayersLabel">All players</p>
+          </div>
+          <div class="stats-toolbar">
+            <label class="control control-inline">
+              <span data-i18n="statsCategoryFilterLabel">Category</span>
+              <select id="statsCategoryFilter">
+                <option value="all" data-i18n="statsAllCategories">All categories</option>
+              </select>
+            </label>
+          </div>
+          <article class="ranking-card">
+            <div class="section-head">
+              <h3 data-i18n="statsTableTitle">Quiz History</h3>
+            </div>
+            <div class="table-wrap">
+              <table class="stats-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="statsNameColumn">Name</th>
+                    <th data-i18n="statsCategoryColumn">Category</th>
+                    <th>
+                      <span data-i18n="statsScoreColumn">Score</span>
+                      <button id="statsScoreSortButton" class="sort-button" type="button" aria-label="Sort by score">↓</button>
+                    </th>
+                    <th data-i18n="statsAccuracyColumn">Accuracy</th>
+                    <th>
+                      <span data-i18n="statsDateColumn">Completed</span>
+                      <button id="statsDateSortButton" class="sort-button" type="button" aria-label="Sort by date">↓</button>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="statsTableBody"></tbody>
+              </table>
+            </div>
+            <p id="statsTableEmpty" class="meta-text" data-i18n="statsNoEntries" hidden>No quiz attempts saved yet.</p>
+          </article>
+        </section>
+
+        <section id="contactsScreen" class="screen" hidden aria-labelledby="contacts-title">
+          <div class="section-head">
+            <div>
+              <p class="section-label" data-i18n="navContacts">Contacts</p>
+              <h2 id="contacts-title" data-i18n="contactsTitle">Project Notes</h2>
+            </div>
+          </div>
+          <article class="ranking-card contact-card">
+            <p class="meta-text" data-i18n="contactsDescription">You can place your course contact, teacher email, Git repository or project notes here.</p>
+            <div class="contact-placeholder" data-i18n="contactsPlaceholder">Contact information can be added here later.</div>
+          </article>
+        </section>
+      </main>
+
+      <aside class="side-panel">
+        <section class="panel-card">
+          <div class="section-head compact">
+            <h3 data-i18n="playerPanelTitle">Player</h3>
+            <span class="status-chip" data-i18n="profileStatusBadge">Profile</span>
+          </div>
+          <div class="profile-editor">
+            <label class="control">
+              <span data-i18n="profileNameLabel">Your name</span>
+              <input id="profileNameInput" class="text-input" type="text" maxlength="32" autocomplete="nickname">
+            </label>
+            <div class="profile-actions">
+              <button id="saveProfileButton" class="ghost-button" type="button" data-i18n="profileSaveButton">Save name</button>
+              <button id="logoutButton" class="ghost-button danger-button" type="button" data-i18n="logoutButton">Abmelden</button>
+            </div>
+            <p id="profileStatus" class="meta-text"></p>
+          </div>
+          <p id="sidebarPlayerName" class="panel-highlight" data-i18n="guestPlayer">Guest</p>
+          <div class="mini-stats">
+            <div class="mini-stat">
+              <span data-i18n="completedCategoriesLabel">Completed categories</span>
+              <strong id="completedCategoriesCount">0</strong>
+            </div>
+            <div class="mini-stat">
+              <span data-i18n="bestCategoryLabel">Best category</span>
+              <strong id="bestCategoryName">-</strong>
+            </div>
+          </div>
+          <ol id="sidebarProgressList" class="mini-list"></ol>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <div id="nameModal" class="modal-shell" hidden>
+    <div class="modal-backdrop"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="name-modal-title">
+      <h3 id="name-modal-title" data-i18n="nameRequiredTitle">Enter your name</h3>
+      <p class="meta-text" data-i18n="nameRequiredText">Please enter your name before starting a quiz so your results can be saved.</p>
+      <label class="control">
+        <span data-i18n="profileNameLabel">Your name</span>
+        <input id="modalNameInput" class="text-input" type="text" maxlength="32" autocomplete="nickname">
+      </label>
+      <p id="modalNameStatus" class="meta-text"></p>
+      <div class="modal-actions">
+        <button id="modalCancelButton" class="ghost-button" type="button" data-i18n="modalCancelButton">Cancel</button>
+        <button id="modalSaveButton" class="primary-button" type="button" data-i18n="modalSaveButton">Start quiz</button>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://unpkg.com/vexflow@4.2.5/releases/vexflow-min.js"></script>
+  <script defer src="i18n-data.js?v=20260408c"></script>
+  <script defer src="questions-data.js?v=20260408c"></script>
+  <script defer src="app.js?v=20260408c"></script>
+</body>
+</html>
